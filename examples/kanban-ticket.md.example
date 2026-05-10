@@ -1,0 +1,29 @@
+---
+id: PRJ-001
+title: <one-line title — what this ticket delivers>
+state: Todo
+labels: [<area>, <type>]
+blocked_by: []
+---
+
+## Why
+
+<2-3 lines: why this ticket exists. What user pain or system risk does it
+address? Why now?>
+
+## Scope
+
+<5-10 lines: what this ticket changes. Be specific — name files, modules,
+endpoints, tables. Avoid vague verbs like "improve" or "refactor" unless
+paired with a measurable outcome.>
+
+## Acceptance Criteria
+
+- [ ] <observable outcome 1, written as a check that QA can run>
+- [ ] <observable outcome 2>
+- [ ] <observable outcome 3>
+
+## Hints
+
+<Optional: code paths, vendor docs, library names, prior tickets to read.
+The Explore stage will follow these but is not limited to them.>

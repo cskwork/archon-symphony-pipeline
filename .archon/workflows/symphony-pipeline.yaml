@@ -1,0 +1,39 @@
+name: symphony-pipeline
+description: |
+  Symphony-style 7-stage SDLC pipeline ported to Archon.
+  Triage -> Explore -> Implement -> Review -> QA -> Learn -> Done.
+  Each stage writes its artefact under $ARTIFACTS_DIR/<stage>.md so downstream
+  stages can re-read it. The QA stage is hard-gated on executing real code, not
+  just inspecting it.
+  Reference: https://github.com/cskwork/symphony-multi-agent (the original
+  symphony stage-gate methodology).
+provider: claude
+model: sonnet
+
+nodes:
+  - id: triage
+    command: symphony-triage
+
+  - id: explore
+    command: symphony-explore
+    depends_on: [triage]
+
+  - id: implement
+    command: symphony-implement
+    depends_on: [explore]
+
+  - id: review
+    command: symphony-review
+    depends_on: [implement]
+
+  - id: qa
+    command: symphony-qa
+    depends_on: [review]
+
+  - id: learn
+    command: symphony-learn
+    depends_on: [qa]
+
+  - id: done
+    command: symphony-done
+    depends_on: [learn]

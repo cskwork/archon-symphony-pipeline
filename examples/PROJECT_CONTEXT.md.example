@@ -1,0 +1,79 @@
+# PROJECT_CONTEXT.md (example)
+
+> Copy this file to your repo root as `PROJECT_CONTEXT.md` and fill in the
+> blanks. The symphony-pipeline reads it during Triage and Implement so the
+> agent knows the locked tech stack and the hard rules it must obey.
+
+## Project Mission
+
+We are building **<one-sentence description of the product>**. The full design
+lives at:
+
+- `<path-to-source-of-truth-PRD>` — the source of truth.
+- `<path-to-knowledge-base, e.g. llm-wiki/>` — distilled per-domain notes
+  (read this first in Explore).
+
+## Locked tech stack
+
+- Language / runtime: <e.g. Java 21, Node 20, Python 3.12, Go 1.22>
+- Framework: <e.g. Spring Boot 3.x, Next.js 15, FastAPI, Echo>
+- Persistence: <e.g. PostgreSQL + Flyway, Prisma, SQLAlchemy + Alembic>
+- Cache / queue / search: <e.g. Redis, RabbitMQ, OpenSearch>
+- Testing: <e.g. JUnit 5 + Testcontainers, Vitest, pytest, go test>
+- Deployment: <e.g. Kubernetes, Vercel, Fly.io, bare metal>
+
+## Module layout
+
+```
+<your-project>
+├── <module-1>
+├── <module-2>
+└── common
+```
+
+Brief one-liner per module so the agent knows where to put new code.
+
+## Production pipeline
+
+Symphony pipeline maps to your team's lifecycle:
+
+```
+  Todo  ->  Explore  ->  In Progress  ->  Review  ->  QA  ->  Learn  ->  Done
+```
+
+`docs/<ticket-id>/` (or `$ARTIFACTS_DIR/`) is the per-ticket evidence root.
+`<knowledge-base>/` is the only artefact written outside that root (Learn).
+
+## Audience and writing style
+
+Kanban / artefacts are read by **non-developers as well as developers** (PMs,
+designers, stakeholders). Every section opens with the plain-language header
+template documented in `.archon/commands/symphony-*.md`.
+
+## Hard rules (project-specific)
+
+Replace these examples with the rules your project actually enforces. Every
+agent run is held to this list.
+
+- Migrations are **append-only** — never edit a migration file that has been
+  applied.
+- Money is `<your-decimal-type>`, never `double` / `float`.
+- Snapshots (e.g. `order_items.product_name`) are copied at write time so
+  historical records remain reproducible.
+- Inventory is per `<grain>`, never per `<wrong-grain>`.
+- Webhooks must be idempotent on `(<your-keys>)`.
+- `<...add yours here...>`
+
+## Knowledge base structure
+
+The Explore stage will read `<knowledge-base>/INDEX.md` first. Format:
+
+```markdown
+| Topic | File | Last updated |
+|-------|------|--------------|
+| Auth  | `auth.md` | 2025-12-01 |
+| ...   | ... | ... |
+```
+
+The Learn stage writes back here when assumptions in Explore turn out wrong
+or new invariants surface during Implement / QA.
